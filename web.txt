@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bagua Caribe — Mercaterra</title>
+
+  <!-- Fuente (puedes cambiarla en Dreamweaver) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --muted: #f5f6f8;
+      --soft: #e9eef5;
+      --text: #1f2933;
+      --muted-text: #616771;
+      --accent: #2b6cb0; /* azul suave por defecto */
+      --card-shadow: rgba(30,40,50,0.06);
+      --radius: 12px;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout container */
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 18px;
+    }
+
+    /* Topbar */
+    .topbar{
+      background:var(--muted);
+      font-size:13px;
+      color:var(--muted-text);
+    }
+    .topbar .container{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px 18px;
+    }
+    .topbar .contact{display:flex;gap:12px;align-items:center}
+    .topbar svg{opacity:.7;height:14px}
+
+    /* Header / nav */
+    header{
+      border-bottom:1px solid #eee;
+      background:#fff;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#e6eef8,#f7fafc);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 4px 10px var(--card-shadow);
+      font-weight:700;
+      color:var(--accent);
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+    nav ul{
+      margin:0;
+      padding:0;
+      display:flex;
+      gap:18px;
+      list-style:none;
+      align-items:center;
+      font-weight:600;
+      color:var(--muted-text);
+    }
+    nav ul li a{padding:8px 10px;border-radius:8px}
+    nav ul li a:hover{background:var(--soft); color:var(--text)}
+
+    .btn-mercaterra{
+      background:var(--accent);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(43,108,176,0.18);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* Hero / Carousel */
+    .hero{
+      margin-top:12px;
+      position:relative;
+    }
+    .carousel{
+      position:relative;
+      overflow:hidden;
+      border-radius:14px;
+      background:linear-gradient(180deg,#f6f8fb,#ffffff);
+      box-shadow:0 6px 18px var(--card-shadow);
+      height:360px;
+    }
+    .carousel .slides{
+      display:flex;
+      height:100%;
+      transition:transform 0.7s ease;
+    }
+    .slide{
+      min-width:100%;
+      position:relative;
+      padding:28px;
+      display:flex;
+      align-items:center;
+      gap:28px;
+    }
+    .slide .media{
+      flex:1;
+      min-height:260px;
+      border-radius:12px;
+      background:#ddd url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="%23dddddd"/></svg>') center / cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#777;
+      font-size:14px;
+    }
+    .slide .content{
+      width:42%;
+      max-width:480px;
+    }
+    .slide h2{margin:0 0 10px;font-size:26px}
+    .slide p{margin:0 0 16px;color:var(--muted-text)}
+    .carousel .controls{
+      position:absolute;
+      top:50%;
+      left:12px;
+      transform:translateY(-50%);
+      display:flex;
+      gap:8px;
+    }
+    .carousel .controls .arrow{
+      background:rgba(255,255,255,0.85);
+      width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.08);
+      cursor:pointer;
+    }
+    .carousel .right-arrow{left:auto; right:12px}
+
+    .carousel .indicators{
+      position:absolute;
+      bottom:12px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+    }
+    .indicator{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,0.12);cursor:pointer}
+    .indicator.active{background:var(--accent)}
+
+    /* Servicios */
+    .section{padding:48px 0}
+    .section h3{margin:0 0 18px;font-size:20px}
+    .services{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:16px;
+    }
+    .service-card{
+      background:var(--muted);
+      padding:18px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 6px 14px var(--card-shadow);
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:center;
+    }
+    .service-card .icon{width:48px;height:48px;border-radius:10px;background:#fff;margin:0 auto;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+    .service-card h4{margin:0;font-size:15px}
+
+    /* Experiencia (carrusel horizontal) */
+    .experience{
+      margin-top:12px;
+    }
+    .exp-row{
+      display:flex;
+      gap:12px;
+      overflow-x:auto;
+      padding-bottom:8px;
+      scrollbar-width:thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .exp-item{
+      min-width:160px;
+      height:110px;
+      background:var(--muted);
+      border-radius:10px;
+      padding:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 10px var(--card-shadow);
+      flex-shrink:0;
+      font-weight:600;
+      color:var(--muted-text);
+    }
+
+    /* Tres columnas inferiores */
+    .three-col{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{
+      background:#fff;
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px var(--card-shadow);
+      min-height:160px;
+    }
+    .card h4{margin-top:0}
+
+    /* Footer */
+    footer{
+      margin-top:36px;
+      border-top:1px solid #eee;
+      padding:24px 0;
+      background:transparent;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    .footer-grid h5{margin:0 0 8px;color:var(--muted-text);font-size:14px}
+    .socials{display:flex;gap:8px;align-items:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .services{grid-template-columns:repeat(3,1fr)}
+      .slide{flex-direction:column;padding:18px}
+      .slide .content{width:100%}
+      .slide .media{min-height:200px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .three-col{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .services{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .nav{align-items:center}
+      .brand h1{font-size:16px}
+      .carousel{height:260px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar" role="region" aria-label="Barra superior">
+    <div class="container">
+      <div class="contact">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M21 8V7l-3 2-2-1 4-3h-2l-7 5-3-2-7 5v6h20v-9z"></path></svg>
+        <div>809-480-3364</div>
+        <div style="opacity:.7">|</div>
+        <div>info@tudominio.com</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted-text)">
+        Síguenos: <span class="socials">FB · IG · LI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="logo">BC</div>
+        <div>
+          <h1>Bagua Caribe</h1>
+          <div style="font-size:12px;color:var(--muted-text);margin-top:2px">Consultorías ambientales</div>
+        </div>
+      </div>
+
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#evalua">Evalúa</a></li>
+          <li><a href="#enlazate">Enlázate</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <!-- Botón Mercaterra a la derecha -->
+        <a class="btn-mercaterra" href="#mercaterra" title="Ir a Mercaterra">Mercaterra</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO / CARRUSEL -->
+    <section class="hero" id="inicio">
+      <div class="carousel" aria-roledescription="carousel" aria-label="Carrusel de fotos y noticias">
+        <div class="slides" id="slides">
+          <!-- SLIDE 1 -->
+          <section class="slide" aria-hidden="false">
+            <div class="media" style="background-image: url('https://picsum.photos/seed/1/1200/800'); background-size:cover;">
+              <!-- Reemplaza URL con tu imagen de proyecto -->
+            </div>
+            <div class="content">
+              <h2>Fotos / Videos / Noticias</h2>
+              <p>Frase motivacional sobre la conservación de los bosques y la sostenibilidad. Breve texto explicativo sobre Mercaterra y la misión.</p>
+              <p><strong>Últimas noticias:</strong> Proyecto de reforestación finalizado en Samaná.</p>
+            </div>
+          </section>
+
+          <!-- SLIDE 2 -->
+          <section class="slide" aria-hidden="true">
+            <div class="media" style="background-image: url('https://picsum.photos/seed/2/1200/800'); background-size:cover;"></div>
+            <div class="content">
+              <h2>Documentación y multimedia</h2>
+              <p>Galerías, videos y reportes técnicos para apoyar las asesorías ambientales y proyectos comunitarios.</p>
+            </div>
+          </section>
+
+          <!-- SLIDE 3 -->
+          <section class="slide" aria-hidden="true">
+            <div class="media" style="background-image: url('https://picsum.photos/seed/3/1200/800'); background-size:cover;"></div>
+            <div class="content">
+              <h2>Historias de impacto</h2>
+              <p>Casos de éxito con comunidades locales y proyectos que fortalecen la resiliencia ecológica.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- controls -->
+        <div class="controls" aria-hidden="true">
+          <div class="arrow" id="prev" title="Anterior" role="button" tabindex="0">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </div>
+        </div>
+        <div class="controls right-arrow" aria-hidden="true">
+          <div class="arrow" id="next" title="Siguiente" role="button" tabindex="0">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </div>
+        </div>
+
+        <!-- indicators -->
+        <div class="indicators" id="indicators" aria-hidden="true">
+          <div class="indicator active" data-index="0" aria-label="Slide 1"></div>
+          <div class="indicator" data-index="1" aria-label="Slide 2"></div>
+          <div class="indicator" data-index="2" aria-label="Slide 3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTROS SERVICIOS -->
+    <section class="section" id="servicios">
+      <h3>Nuestros servicios</h3>
+      <div class="services" aria-label="Lista de servicios">
+        <article class="service-card">
+          <div class="icon">S1</div>
+          <h4>Asesoría ambiental</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Diagnósticos y planes de manejo.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="icon">S2</div>
+          <h4>Investigación social</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Encuestas y estudios participativos.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="icon">S3</div>
+          <h4>Elaboración de proyectos</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Formulación técnica y presupuestaria.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="icon">S4</div>
+          <h4>Capacitación</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Talleres en campo y formación técnica.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="icon">S5</div>
+          <h4>Monitoreo</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Seguimiento y evaluación ambiental.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="icon">S6</div>
+          <h4>Marketplace</h4>
+          <p style="font-size:13px;color:var(--muted-text)">Proveedores eco-amigables.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NUESTRA EXPERIENCIA -->
+    <section class="section" id="experiencia">
+      <h3>Nuestra experiencia</h3>
+      <div class="exp-row" aria-label="Proyectos y experiencia">
+        <!-- 9 items -->
+        <div class="exp-item">E1</div>
+        <div class="exp-item">E2</div>
+        <div class="exp-item">E3</div>
+        <div class="exp-item">E4</div>
+        <div class="exp-item">E5</div>
+        <div class="exp-item">E6</div>
+        <div class="exp-item">E7</div>
+        <div class="exp-item">E8</div>
+        <div class="exp-item">E9</div>
+      </div>
+    </section>
+
+    <!-- LOGROS / GALERÍA / TRAYECTORIA -->
+    <section class="section">
+      <div class="three-col" aria-label="Sección logros y galería">
+        <div class="card">
+          <h4>Responsabilidad social</h4>
+          <p style="color:var(--muted-text)">Programas de inclusión, apoyo a comunidades y alianzas estratégicas.</p>
+          <ul style="color:var(--muted-text);margin-top:8px">
+            <li>Proyectos de reforestación</li>
+            <li>Capacitaciones a guías locales</li>
+            <li>Apoyo a viveros comunitarios</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Galería fotográfica</h4>
+          <p style="color:var(--muted-text)">Selecciona imágenes del trabajo realizado. (Reemplaza por un grid de imágenes o lightbox).</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <img src="https://picsum.photos/seed/gallery1/120/80" alt="foto 1" style="border-radius:8px;width:120px;height:80px;object-fit:cover">
+            <img src="https://picsum.photos/seed/gallery2/120/80" alt="foto 2" style="border-radius:8px;width:120px;height:80px;object-fit:cover">
+            <img src="https://picsum.photos/seed/gallery3/120/80" alt="foto 3" style="border-radius:8px;width:120px;height:80px;object-fit:cover">
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Trayectoria</h4>
+          <p style="color:var(--muted-text)">Años de trabajo en consultoría y proyectos ambientales con instituciones y empresas.</p>
+          <p style="margin-top:8px;color:var(--muted-text)"><strong>Clientes:</strong> ONGs, municipalidades, empresas privadas.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>BaguaCaribe S.R.L</h5>
+          <div style="color:var(--muted-text);font-size:14px;margin-top:6px">Consultorías ambientales · Investigación · Capacitación</div>
+        </div>
+
+        <div>
+          <h5>Menú</h5>
+          <div style="display:flex;flex-direction:column;gap:6px;color:var(--muted-text)">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+
+        <div>
+          <h5>Contactos</h5>
+          <div style="color:var(--muted-text)">809-480-3364<br>info@tudominio.com<br>Santa Bárbara de Samaná</div>
+        </div>
+
+        <div>
+          <h5>Política</h5>
+          <div style="color:var(--muted-text)">Privacidad · Términos · Certificaciones</div>
+          <div style="margin-top:10px" class="socials">FB · IG · LI</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;color:var(--muted-text);font-size:13px;margin-top:18px">
+        © <span id="year"></span> Bagua Caribe · Todos los derechos reservados
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Insert year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple carousel logic
+    (function(){
+      const slides = document.getElementById('slides');
+      const items = slides.children;
+      const indicators = document.querySelectorAll('.indicator');
+      const total = items.length;
+      let index = 0;
+      let interval = null;
+      const nextBtn = document.getElementById('next');
+      const prevBtn = document.getElementById('prev');
+
+      function goTo(i){
+        index = (i + total) % total;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        indicators.forEach((ind, idx)=> ind.classList.toggle('active', idx === index));
+        // accessibility
+        for(let j=0;j<items.length;j++){
+          items[j].setAttribute('aria-hidden', j !== index);
+        }
+      }
+
+      function next(){ goTo(index + 1) }
+      function prev(){ goTo(index - 1) }
+
+      // auto play
+      function start(){ interval = setInterval(next, 4500) }
+      function stop(){ clearInterval(interval) }
+
+      // events
+      nextBtn.addEventListener('click', ()=>{ stop(); next(); start(); });
+      prevBtn.addEventListener('click', ()=>{ stop(); prev(); start(); });
+      indicators.forEach(ind=>{
+        ind.addEventListener('click', ()=>{ stop(); goTo(Number(ind.dataset.index)); start(); });
+      });
+
+      // pause on hover
+      const carousel = document.querySelector('.carousel');
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('mouseleave', start);
+
+      // init
+      goTo(0);
+      start();
+
+      // Keyboard support
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowLeft') { stop(); prev(); start(); }
+        if(e.key === 'ArrowRight'){ stop(); next(); start(); }
+      });
+    })();
+
+    // Small enhancement: make experience row scroll by arrow keys on mobile
+    (function(){
+      const row = document.querySelector('.exp-row');
+      if(!row) return;
+      row.addEventListener('wheel', (e)=>{
+        if (Math.abs(e.deltaY) > 0) {
+          row.scrollLeft += e.deltaY;
+          e.preventDefault();
+        }
+      }, {passive:false});
+    })();
+  </script>
+</body>
+</html>
